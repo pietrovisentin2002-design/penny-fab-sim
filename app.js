@@ -3,7 +3,7 @@
   const { Linea, STAZIONI } = window.PennyFab;
   const $ = id => document.getElementById(id);
   const NS = 'http://www.w3.org/2000/svg';
-  const ACC = '#ff9f1c', BIANCO = '#f2f2f2', GRIGIO = '#6b6b6b';
+  const ACC = '#81d8d0', BIANCO = '#f2f2f2', GRIGIO = '#6b6b6b';
   const fmt = (v, d) => v.toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d });
 
   // tempi medi
