@@ -89,7 +89,7 @@
       })));
       this.completati = 0; this.sommaLead = 0;
       this.completatiStat = 0; this.sommaLeadStat = 0; this.tStat = 0;
-      this.oraRegistrata = 0; this.fotografie = [];
+      this.oraRegistrata = 0; this.fotografie = []; this.onMove = null;
       for (let i = 0; i < this.wip; i++) this.code[0].push({ id: i, partenza: 0 });
       this.assegna(0);
     }
@@ -106,6 +106,7 @@
         m.occupata = true; m.pezzo = p; m.inizio = this.t;
         m.fine = this.t + durata(this.r, m.media, this.cv);
         m.entrati++;
+        if (this.onMove) this.onMove({ tipo: 'inizio', stazione: si, m, t: this.t });
         this.eventi.push({ t: m.fine, m });
       }
     }
@@ -122,6 +123,7 @@
         p.partenza = this.t;
       }
       this.code[dopo].push(p);
+      if (this.onMove) this.onMove({ tipo: 'fine', stazione: dopo, m, t: this.t });
       this.assegna(dopo);
       this.assegna(si);
     }
