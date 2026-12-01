@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penny Fab Two – simulazione CONWIP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Penny Fab Two – simulazione CONWIP</h1>
+  <p>Simulazione a eventi discreti della linea Penny Fab Two: 4 stazioni, 11 macchine, numero di pezzi in linea costante. I tempi di lavorazione seguono una distribuzione gamma con la media della macchina e il coefficiente di variazione scelto.</p>
+</header>
+
+<main>
+  <section id="parametri">
+    <h2>Parametri</h2>
+    <div class="campi">
+      <label>WIP <input id="wip" type="number" min="1" max="60" value="12"></label>
+      <label>CV
+        <select id="cv">
+          <option value="0">0</option><option value="0.25">0,25</option><option value="0.5">0,5</option>
+          <option value="0.75">0,75</option><option value="1" selected>1</option><option value="1.25">1,25</option>
+        </select>
+      </label>
+      <label>Seme <input id="seme" type="number" min="1" value="42"></label>
+      <label>Riscaldamento, ore <input id="riscaldamento" type="number" min="0" value="300"></label>
+      <label>Velocità
+        <select id="velocita">
+          <option value="1">1 h/s</option><option value="5">5 h/s</option><option value="20" selected>20 h/s</option>
+          <option value="100">100 h/s</option><option value="1000">1000 h/s</option>
+        </select>
+      </label>
+    </div>
+
+    <h3>Tempi medi di lavorazione, ore</h3>
+    <table id="tempi"></table>
+
+    <div class="pulsanti">
+      <button id="avvia">Avvia</button>
+      <button id="reimposta">Reimposta</button>
+      <button id="degrada">Degrada 1–3 macchine a caso</button>
+      <button id="nominali">Tempi nominali</button>
+      <button id="csv">Scarica fotografie orarie, CSV</button>
+    </div>
+    <p class="nota">Le modifiche ai parametri valgono dopo «Reimposta».</p>
+  </section>
+
+  <section id="vista">
+    <h2>La linea</h2>
+    <svg id="linea" viewBox="0 0 960 400" aria-label="Schema della linea"></svg>
+    <p class="nota">Rettangoli: code davanti alle stazioni, con il numero di pezzi in attesa. Macchine: grigie se occupate, con la barra di avanzamento del pezzo in lavorazione. Il pezzo finito rientra subito alla stazione 1.</p>
+  </section>
+
+  <section id="statistiche">
+    <h2>Statistiche</h2>
+    <table id="stat">
+      <tr><td>Tempo simulato</td><td id="s-tempo">0 h</td></tr>
+      <tr><td>Pezzi completati</td><td id="s-completati">0</td></tr>
+      <tr><td>Throughput medio, dopo il riscaldamento</td><td id="s-th">–</td></tr>
+      <tr><td>Lead time medio</td><td id="s-lt">–</td></tr>
+      <tr><td>Throughput × lead time, legge di Little</td><td id="s-little">–</td></tr>
+      <tr><td>Capacità del collo di bottiglia</td><td id="s-cap">–</td></tr>
+      <tr><td>Pezzi in linea adesso</td><td id="s-pezzi">–</td></tr>
+    </table>
+    <h3>Throughput orario, media mobile su 24 ore</h3>
+    <canvas id="grafico" width="900" height="220"></canvas>
+  </section>
+
+  <section id="modello">
+    <h2>Modello</h2>
+    <ul>
+      <li>Stazione 1: 1 macchina, 2 h. Stazione 2: 2 macchine, 5 h. Stazione 3: 6 macchine, 10 h. Stazione 4: 2 macchine, 3 h. Collo di bottiglia nominale: stazione 2, 0,4 pezzi all’ora.</li>
+      <li>Ogni stazione ha una coda comune; quando un pezzo arriva prende una macchina libera scelta a caso.</li>
+      <li>Durata di una lavorazione: gamma con media pari al tempo medio della macchina e forma 1/CV². Con CV 0 i tempi sono fissi.</li>
+      <li>CONWIP: il pezzo che esce dalla stazione 4 rientra subito nella coda della stazione 1, quindi il numero di pezzi in linea resta uguale al WIP.</li>
+      <li>Ogni ora viene registrata una fotografia della linea: pezzi in coda, macchine occupate e da quanto, pezzi entrati e usciti da ogni macchina nell’ultima ora.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
